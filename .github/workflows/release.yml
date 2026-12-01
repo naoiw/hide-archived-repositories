@@ -1,0 +1,30 @@
+name: Release extension
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+      - name: Verify tag and main ancestry
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          node --input-type=module -e 'import fs from "node:fs"; const p = JSON.parse(fs.readFileSync("package.json")); const m = JSON.parse(fs.readFileSync("manifest.json")); if (process.env.GITHUB_REF_NAME !== "v"+p.version || p.version !== m.version || !/^\d+\.\d+\.\d+$/.test(p.version)) throw Error("Version mismatch");'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+      - name: Package extension
+        run: zip -r "hide-archived-repositories-${GITHUB_REF_NAME}.zip" dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "hide-archived-repositories-${GITHUB_REF_NAME}.zip" --verify-tag --generate-notes --title "$GITHUB_REF_NAME"

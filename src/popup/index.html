@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hide Archived Repositories</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <h1>Hide Archived Repositories</h1>
+  <label class="line"><span>有効</span><input id="enabled" type="checkbox" disabled></label>
+  <label class="line"><span>表示方法</span><select id="mode" disabled><option value="dim">半透明</option><option value="hide">非表示</option></select></label>
+  <label for="opacity" class="line"><span>不透明度</span><output id="value">30%</output></label>
+  <input id="opacity" type="range" min="10" max="90" step="5" value="30" disabled>
+  <label class="line"><span>ホバー時に通常表示</span><input id="hover" type="checkbox" disabled></label>
+  <button id="reset" type="button" disabled>初期設定に戻す</button>
+  <p id="status" role="status" aria-live="polite"></p>
+  <p class="note">GitHubのリポジトリ一覧の表示だけを変更します。</p>
+  <script src="popup.js"></script>
+</body></html>
