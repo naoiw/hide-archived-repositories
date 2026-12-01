@@ -4,7 +4,7 @@ GitHubのアーカイブ済みリポジトリを半透明化・非表示にす�
 
 ## インストール
 
-1. [Releases](https://github.com/naoiw/hide-archived-repositories/releases) からビルド済みZIPを取得（初回リリース前は未公開）。
+1. [Releases](https://github.com/naoiw/hide-archived-repositories/releases) のAssetsから `hide-archived-repositories-v1.0.0.zip` などのビルド済みZIPを取得する。自動生成される `Source code (zip)` には `dist/` が含まれない。
 2. ZIPを展開し、Chromeで `chrome://extensions/` を開く。
 3. デベロッパーモードを有効にし、「パッケージ化されていない拡張機能を読み込む」で展開した `dist/` を指定。
 4. 開いているGitHubのタブを再読み込みする。
