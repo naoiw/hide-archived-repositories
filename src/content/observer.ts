@@ -27,7 +27,7 @@ export function startObserver(doc: Document, initial: Settings = defaults) {
     refresh();
   }
   const observer = new MutationObserver(schedule);
-  observer.observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "data-testid", "data-component", "href"] });
+  observer.observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "data-testid", "data-component", "href", "role", "aria-label", "title"] });
   win.addEventListener("popstate", schedule);
   doc.addEventListener("turbo:load", schedule);
   doc.addEventListener("turbo:render", schedule);
