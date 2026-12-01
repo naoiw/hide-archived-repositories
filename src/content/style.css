@@ -1,0 +1,10 @@
+html[data-har-mode="dim"] [data-har-archived] {
+  opacity: var(--har-opacity, .3) !important;
+}
+html[data-har-mode="dim"][data-har-hover="true"] [data-har-archived]:hover,
+html[data-har-mode="dim"] [data-har-archived]:focus-within {
+  opacity: 1 !important;
+}
+html[data-har-mode="hide"] [data-har-archived] {
+  display: none !important;
+}
