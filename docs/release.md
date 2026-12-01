@@ -9,8 +9,14 @@ CIはmain/developのpushとPRで型検査・テスト・ビルドを行い、dis
 ```sh
 git checkout main
 git pull --ff-only
-git tag v0.1.0
-git push origin v0.1.0
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
 release.ymlはタグとversionの一致、mainへの包含を確認し、検証・ビルド後にdist入りZIPをGitHub Releasesへ公開する。初回リリース前にChromeの実サイトで個人一覧、組織一覧、検索結果、ページ遷移、両テーマ、設定反映を確認する。
+
+## タグと配布ZIPの注意
+
+タグを付ける前に、mainに反映済みのpackage.jsonとmanifest.jsonがタグのバージョンと一致することを確認する。GitHubが自動生成するSource code (zip)にはdistが含まれない。ReleasesのAssetsから `hide-archived-repositories-v1.0.0.zip` などのビルド済みZIPを取得する。
+
+未公開のリリースでタグを誤って作成した場合のみ、バージョン修正をmainにマージした後、既存タグをローカル・リモートから削除して作成し直す。公開済みタグは原則変更せず、新しいバージョンを発行する。
