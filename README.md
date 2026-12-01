@@ -35,5 +35,3 @@ pnpm dev
 - [仕様](docs/specification.md)
 - [設計](docs/architecture.md)
 - [リリース手順](docs/release.md)
-
-発想の参考：[GitHubのアーカイブ済みのリポジトリを目立たなくするUser Script](https://zenn.dev/eduidl/articles/hide-archived-repository)。実装は独自のManifest V3拡張機能です。
