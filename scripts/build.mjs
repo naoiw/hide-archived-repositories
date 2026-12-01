@@ -1,7 +1,7 @@
 import { build, context } from "esbuild";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { deflateSync } from "node:zlib";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 const watch = process.argv.includes("--watch");
 const manifest = JSON.parse(await readFile("manifest.json", "utf8"));
 const pkg = JSON.parse(await readFile("package.json", "utf8"));
@@ -42,7 +42,7 @@ const config = {
   bundle: true, format: "iife", target: "chrome116", outdir: "dist", logLevel: "info",
   plugins: [{ name: "static-assets", setup(api) {
     api.onStart(async () => { for (const [src,dst] of copies) await cp(src,dst); });
-    api.onLoad({filter: /index\.ts$/}, async args => ({contents: await readFile(args.path,"utf8"), loader:"ts", watchFiles: copies.map(([src]) => resolve(src))}));
+    api.onLoad({filter: /index\.ts$/}, async args => ({contents: await readFile(args.path,"utf8"), loader:"ts", resolveDir: dirname(args.path), watchFiles: copies.map(([src]) => resolve(src))}));
   }}]
 };
 if (watch) { const ctx = await context(config); await ctx.watch(); }
